@@ -25,7 +25,7 @@
     "devDependencies": {
         "@fontsource/fira-sans-condensed": "^5.3.0",
         "@lucide/svelte": "^1.83.0",
-        "@sveltejs/adapter-cloudflare": "^8.0.1",
+        "@sveltejs/adapter-cloudflare": "^9.0.1",
         "@sveltejs/kit": "^3.4.1",
         "@sveltejs/vite-plugin-svelte": "^7.3.2",
         "@tailwindcss/vite": "^4.3.5",
