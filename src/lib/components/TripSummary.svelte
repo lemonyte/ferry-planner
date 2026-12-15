@@ -1,6 +1,7 @@
 <script lang="ts">
     import { daysBetween, formatDistance, formatDuration, formatTime, secondsBetween } from "#lib/format.ts";
     import type { Itinerary, Step } from "#lib/planner/itinerary.ts";
+    import type { Query } from "#lib/query.ts";
     import { STEP_KINDS, sailingName } from "#lib/steps.ts";
 
     interface Props {
@@ -11,9 +12,11 @@
         fastest?: boolean;
         /** Whether the trip has already departed. */
         left?: boolean;
+        /** Sort order of the list. The value it sorts by is bold. */
+        sort?: Query["sort"];
     }
 
-    let { itinerary, longest = itinerary.duration, fastest = false, left = false }: Props = $props();
+    let { itinerary, longest = itinerary.duration, fastest = false, left = false, sort }: Props = $props();
 
     // Estimated character widths in ems, rounded up so that text reported to fit does fit.
     const BOLD_WIDTH = 0.68;
@@ -74,7 +77,12 @@
 </script>
 
 <p class="flex flex-wrap items-center gap-x-2 gap-y-1 whitespace-nowrap">
-    <span class="font-display text-xl leading-tight font-semibold">{formatDuration(itinerary.duration)}</span>
+    <span
+        class={[
+            "font-display text-xl leading-tight",
+            sort === undefined || sort === "duration" ? "font-semibold" : "font-normal",
+        ]}>{formatDuration(itinerary.duration)}</span
+    >
     {#if left}
         <span class="badge bg-amber-100 text-amber-900 print:hidden">Already left</span>
     {/if}
@@ -84,9 +92,11 @@
 </p>
 <div class="max-w-full min-w-44" style:width="{(itinerary.duration / longest) * 100}%">
     <p class="mt-1 mb-1 flex justify-between gap-3 text-sm font-medium tabular-nums">
-        <time datetime={itinerary.depart}>{formatTime(itinerary.depart)}</time>
+        <time class={{ "font-bold": sort === "departure" }} datetime={itinerary.depart}
+            >{formatTime(itinerary.depart)}</time
+        >
         <span class="sr-only">to</span>
-        <time datetime={itinerary.arrive}>
+        <time class={{ "font-bold": sort === "arrival" }} datetime={itinerary.arrive}>
             {formatTime(itinerary.arrive)}
             {#if laterDays > 0}
                 <sup class="font-normal text-stone-600">+{laterDays}</sup>

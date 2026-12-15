@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@fontsource/fira-sans-condensed/latin-400.css";
 @import "@fontsource/fira-sans-condensed/latin-600.css";
 
 @theme {

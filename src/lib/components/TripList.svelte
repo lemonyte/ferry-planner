@@ -53,7 +53,13 @@
         class="block p-4 hover:bg-stone-50 focus-visible:bg-stone-50"
         href={resolve("/trip/[id]", { id: itinerary.id }) + toSearch(query)}
     >
-        <TripSummary {itinerary} {longest} fastest={itinerary === fastest} left={itinerary.depart < result.now} />
+        <TripSummary
+            {itinerary}
+            {longest}
+            fastest={itinerary === fastest}
+            left={itinerary.depart < result.now}
+            sort={query.sort}
+        />
     </a>
 {/snippet}
 
